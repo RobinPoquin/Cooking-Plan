@@ -1,0 +1,19 @@
+/* Empile les champs du formulaire avec un espacement régulier. */
+.form {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Un champ : son libellé au-dessus de la zone de saisie. */
+.field {
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* Message d'erreur du formulaire. */
+.error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+}

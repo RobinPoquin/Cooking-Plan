@@ -3,6 +3,7 @@ import { getRecipes } from '../../lib/recipes'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/useAuth'
 import type { Recipe } from '../../types/recipe'
+import { Link } from 'react-router-dom'
 
 // Page d'accueil provisoire : affiche l'utilisateur connecté et permet de se déconnecter.
 export default function HomePage() {
@@ -25,6 +26,7 @@ export default function HomePage() {
   return (
     <main style={{ padding: 16 }}>
       <h1>Mes recettes</h1>
+      <Link to="/recipes/new">+ Nouvelle recette</Link>
       <p>Connecté en tant que {session?.user.email}</p>
       {loading && <p>Chargement…</p>}
       {error && <p style={{ color: 'crimson' }}>{error}</p>}

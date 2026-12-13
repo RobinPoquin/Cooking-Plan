@@ -1,0 +1,64 @@
+/* Centre la carte de connexion au milieu de l'écran. */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+}
+
+/* Carte contenant le formulaire. */
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-l);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Titre de l'appli. */
+.title {
+  margin: 0 0 var(--space-s);
+  color: var(--color-accent);
+}
+
+/* Sous-titre : "Connexion" ou "Créer un compte". */
+.subtitle {
+  margin: 0 0 var(--space-m);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* Empile les champs avec un espacement régulier. */
+.form {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Message d'erreur du formulaire. */
+.error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+}
+
+/* Ligne de bascule connexion / création de compte. */
+.switch {
+  margin: var(--space-m) 0 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* Bouton d'apparence lien, pour changer de mode. */
+.link {
+  padding: 0;
+  background: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.link:hover:not(:disabled) {
+  background: none;
+  color: var(--color-accent-hover);
+}
