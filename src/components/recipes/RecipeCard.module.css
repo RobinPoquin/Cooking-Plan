@@ -1,0 +1,33 @@
+/* Carte d'une recette : colonne avec la date poussée en bas. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  height: 100%;
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Description limitée à 3 lignes pour garder des cartes homogènes. */
+.description {
+  margin: 0;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Date alignée en bas de la carte, quelle que soit la hauteur du texte. */
+.date {
+  margin: auto 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}

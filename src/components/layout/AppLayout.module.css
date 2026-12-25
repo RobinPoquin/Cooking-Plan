@@ -1,0 +1,71 @@
+/* Colonne pleine hauteur : en-tête en haut, contenu qui occupe le reste. */
+.layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bandeau de l'en-tête. */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Contenu de l'en-tête, aligné sur la même largeur que la page. */
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-s) var(--space-m);
+}
+
+/* Nom de l'appli, lien vers l'accueil. */
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Email et bouton de déconnexion. */
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.email {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Bouton de déconnexion, discret. */
+.logout {
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+
+.logout:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+/* Zone de contenu centrée, avec une largeur maximale sur grand écran. */
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+/* Sur petit écran : l'email est masqué pour laisser la place au bouton. */
+@media (max-width: 600px) {
+  .email {
+    display: none;
+  }
+}

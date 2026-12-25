@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import RecipeForm from '../../components/recipes/RecipeForm'
 import { createRecipe } from '../../lib/recipes'
 import type { NewRecipe } from '../../types/recipe'
+import styles from './CreateRecipePage.module.css'
 
 // Page de création d'une nouvelle recette.
 export default function CreateRecipePage() {
@@ -14,10 +15,13 @@ export default function CreateRecipePage() {
   }
 
   return (
-    <main>
-      <Link to="/">← Retour aux recettes</Link>
-      <h1>Nouvelle recette</h1>
-      <RecipeForm onSubmit={handleCreate} />
-    </main>
+    <div className={styles.page}>
+      <Link to="/" className={styles.back}>← Retour aux recettes</Link>
+      <h1 className={styles.title}>Nouvelle recette</h1>
+
+      <div className={styles.card}>
+        <RecipeForm onSubmit={handleCreate} />
+      </div>
+    </div>
   )
 }

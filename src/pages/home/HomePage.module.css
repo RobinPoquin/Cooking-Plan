@@ -1,0 +1,51 @@
+/* Barre du haut : titre à gauche, bouton de création à droite. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+/* Message simple, par exemple pendant le chargement. */
+.message {
+  color: var(--color-muted);
+}
+
+/* Bandeau d'erreur. */
+.error {
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  color: var(--color-danger);
+}
+
+/* Écran affiché quand l'utilisateur n'a encore aucune recette. */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  padding: calc(var(--space-l) * 2) var(--space-m);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+}
+
+/* Grille responsive : autant de colonnes de 260px minimum que la largeur le permet. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

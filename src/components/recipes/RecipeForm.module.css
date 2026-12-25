@@ -17,3 +17,59 @@
   font-size: 0.9rem;
   color: var(--color-danger);
 }
+
+/* Groupe de champs des étapes, sans le cadre par défaut du navigateur. */
+.steps {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.steps legend {
+  padding: 0;
+  margin-bottom: var(--space-s);
+  font-weight: 500;
+}
+
+/* Une étape : encadrée pour bien la distinguer des autres. */
+.step {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Boutons d'action alignés à droite sous l'étape. */
+.stepActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-s);
+}
+
+/* Bouton secondaire : fond clair avec bordure, moins imposant que le bouton principal. */
+.secondaryButton {
+  padding: 4px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+/* Zone du bouton d'envoi : à droite sur ordinateur, pleine largeur sur téléphone. */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .actions button {
+    width: 100%;
+  }
+}

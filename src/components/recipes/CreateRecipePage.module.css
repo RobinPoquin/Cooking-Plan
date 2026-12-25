@@ -1,0 +1,37 @@
+/* Colonne de lecture : un formulaire est plus confortable sur une largeur limitée. */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Lien de retour discret au-dessus du titre. */
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-m);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0 0 var(--space-l);
+  font-size: 1.75rem;
+}
+
+/* Carte qui contient le formulaire. */
+.card {
+  padding: var(--space-l);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Sur petit écran : moins de marge intérieure pour gagner de la place. */
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-m);
+  }
+}
