@@ -19,7 +19,11 @@ export default function RecipeForm({ onSubmit }: RecipeFormProps) {
     setError(null)
     setBusy(true)
     try {
-      await onSubmit({ title: title.trim(), description: description.trim() || null })
+        await onSubmit({
+          title: title.trim(),
+          description: description.trim() || null,
+          steps: [],
+      })
     } catch {
       setError("Impossible d'enregistrer la recette.")
     } finally {

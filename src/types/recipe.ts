@@ -8,5 +8,19 @@ export type Recipe = {
   created_at: string
 }
 
-// Les champs saisis par l'utilisateur pour créer une recette.
-export type NewRecipe = Pick<Recipe, 'title' | 'description'>
+// Les champs saisis par l'utilisateur pour créer une recette et ses étapes.
+export type NewRecipe = Pick<Recipe, 'title' | 'description'> & {
+  steps: NewStep[]
+}
+
+// Une étape telle qu'elle est stockée dans la table "steps".
+export type Step = {
+  id: string
+  recipe_id: string
+  position: number
+  content: string
+  photo_path: string | null
+}
+
+// Les champs saisis par l'utilisateur pour créer une étape.
+export type NewStep = Pick<Step, 'content'>
