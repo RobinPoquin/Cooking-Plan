@@ -24,3 +24,8 @@ export type Step = {
 
 // Les champs saisis par l'utilisateur pour créer une étape.
 export type NewStep = Pick<Step, 'content'>
+
+// Une recette avec toutes ses étapes, telle qu'affichée sur la page de détail.
+export type RecipeWithSteps = Recipe & {
+  steps: Step[]
+}

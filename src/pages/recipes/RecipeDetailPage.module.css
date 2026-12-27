@@ -1,0 +1,87 @@
+/* Colonne de lecture centrée. */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* En-tête de la recette : titre et description. */
+.header {
+  margin-bottom: var(--space-l);
+}
+
+.title {
+  margin: 0 0 var(--space-s);
+  font-size: 2rem;
+}
+
+/* pre-wrap conserve les retours à la ligne saisis dans la description. */
+.description {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  white-space: pre-wrap;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-m);
+  font-size: 1.25rem;
+}
+
+/* Liste des étapes, sans puces ni numéros du navigateur. */
+.steps {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Une étape : pastille numérotée à gauche, texte à droite. */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* pre-wrap conserve les retours à la ligne saisis dans l'étape. */
+.stepText {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Messages de chargement et recette introuvable. */
+.message {
+  color: var(--color-muted);
+}
+
+/* Bandeau d'erreur. */
+.error {
+  padding: var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  color: var(--color-danger);
+}
+
+/* Sur petit écran : titre plus petit. */
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.6rem;
+  }
+}

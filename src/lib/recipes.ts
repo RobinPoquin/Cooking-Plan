@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import type { NewRecipe, Recipe } from '../types/recipe'
+import type { NewRecipe, Recipe, RecipeWithSteps } from '../types/recipe'
 
 // Récupère les recettes de l'utilisateur connecté, de la plus récente à la plus ancienne.
 export async function getRecipes(): Promise<Recipe[]> {
@@ -38,4 +38,17 @@ export async function createRecipe({ steps, ...recipeFields }: NewRecipe): Promi
   }
 
   return recipe
+}
+
+// Récupère une recette avec ses étapes triées, ou null si elle n'existe pas.
+export async function getRecipe(id: string): Promise<RecipeWithSteps | null> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*, steps(*)')
+    .eq('id', id)
+    .order('position', { referencedTable: 'steps' })
+    .maybeSingle()
+
+  if (error) throw error
+  return data
 }

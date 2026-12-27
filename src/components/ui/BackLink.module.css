@@ -1,0 +1,11 @@
+/* Lien de retour discret au-dessus du titre de la page. */
+.link {
+  display: inline-block;
+  margin-bottom: var(--space-m);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-accent);
+}

@@ -4,6 +4,7 @@ import LoginPage from './pages/auth/LoginPage'
 import HomePage from './pages/home/HomePage'
 import CreateRecipePage from './pages/recipes/CreateRecipePage'
 import AppLayout from './components/layout/AppLayout'
+import RecipeDetailPage from './pages/recipes/RecipeDetailPage'
 
 // Déclare les pages de l'appli, les pages privées étant placées derrière ProtectedRoute.
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/recipes/new" element={<CreateRecipePage />} />
+          <Route path="/recipes/:id" element={<RecipeDetailPage />} />
         </Route>
       </Route>
     </Routes>
